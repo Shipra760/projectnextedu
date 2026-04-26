@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --green-int: #009846;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-left {
+  animation: slideLeft 0.9s ease-in-out;
+}
+
+.animate-right {
+  animation: slideRight 0.9s ease-in-out;
+}
+
+.comcard {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.comcard-logo {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #dddbf8;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.comcard-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.int-title {
+  background: #dddbf8;
+  color: #2d3a89;
+  font-weight: 600;
+  font-size: 22px;
+  padding: 8px 16px 8px 56px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.comcard:hover .int-title {
+  background: #d1cef5;
+}
+
+@media (min-width: 640px) {
+  .comcard-title {
+    font-size: 16px;
+  }
+}
+
+.internal-image img {
+  position: relative;
+  z-index: 1;
+  border: 2px solid #ffff;
+}
+
+.internal-image::before {
+  content: "";
+  height: 5rem;
+  width: 4rem;
+  position: absolute;
+  top: -.45rem;
+  z-index: 0;
+  background-color: #0f3899;
+  left: -.45rem;
+}
+
+.internal-image::after {
+  content: "";
+  height: 5rem;
+  width: 5rem;
+  position: absolute;
+  bottom: .52rem;
+  z-index: 0;
+  background-color: #00964C;
+  right: -.5rem;
+}
+
+.swiper-button-prev {
+  height: 2.6rem !important;
+  color: blue;
+  background: white;
+  padding: 6px 0px;
+}
+
+.swiper-button-next {
+  height: 2.6rem !important;
+  color: blue;
+  background: white;
+  padding: 6px 0px;
+}
+
+@media (max-width: 640px) {
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    display: none !important;
+  }
+}
+
+
+.icon-list li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+}
+
+.icon-list li::before {
+  content: "➤";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 18px;
+  color: black;
+}
